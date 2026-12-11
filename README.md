@@ -1,3 +1,121 @@
+# DGE News
+
+A news page that merges Spaceflight News and Hacker News into one list. Sign in to read, search and save favourites.
+
+![News page on desktop](docs/screenshots/desktop-03-news.jpg)
+
+## Run the application
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and Node.js 20.19+ or 22.12+.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sheikharfaz/DGE.git
+cd DGE
+```
+
+Start the API in one terminal:
+
+```bash
+cd backend
+dotnet run --project src/DgeNews.Api
+```
+
+Start the web app in a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 and sign in:
+
+| Username | Password |
+|---|---|
+| `alice` | `alice123` |
+| `bob` | `bob123` |
+
+The API runs on http://localhost:5080. The web app forwards `/api` requests to it.
+
+## Run the tests
+
+```bash
+# Backend (from the repository root)
+cd backend && dotnet test DgeNews.slnx
+
+# Frontend (from the repository root)
+cd frontend && npm test && npm run lint && npm run build
+```
+
+## Tech stack
+
+| Part | Built with |
+|---|---|
+| API | ASP.NET Core 10, JWT authentication |
+| Database | SQLite with Dapper |
+| Web app | React 19, TypeScript, Vite |
+| State | Redux Toolkit and RTK Query |
+| UI | shadcn/ui, Tailwind CSS, design tokens in DGE colours |
+
+## Project structure
+
+```
+backend/
+  src/DgeNews.Api          endpoints and authentication
+  src/DgeNews.Business     login, news merging, favourites
+  src/DgeNews.DataAccess   SQLite repositories and news sources
+  src/DgeNews.Contracts    shared data shapes
+  tests/                   unit, integration and architecture tests
+frontend/
+  src/features/            auth, news, favourites
+  src/styles/tokens/       design tokens
+docs/                      specs, decisions and screenshots
+```
+
+## API
+
+Every endpoint except login needs `Authorization: Bearer <token>`. Tokens expire after 15 minutes.
+
+| Method | Path | Does |
+|---|---|---|
+| POST | `/api/auth/login` | Returns a token |
+| GET | `/api/news?search=&page=&pageSize=&source=` | Merged news, newest first |
+| GET | `/api/favorites` | Your favourites |
+| POST | `/api/favorites` | Saves an article |
+| DELETE | `/api/favorites/{id}` | Removes one |
+
+Full details are in the [API spec](docs/API-SPEC.md).
+
+## Configuration
+
+Settings are in [appsettings.json](backend/src/DgeNews.Api/appsettings.json).
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `News:TimeoutSeconds` | 5 | How long to wait for each news site |
+| `News:CacheMinutes` | 3 | How long results are cached |
+| `Jwt:ExpiryMinutes` | 15 | How long a login lasts |
+
+The signing key in `appsettings.Development.json` is for local use only.
+
+The favourites database is `backend/src/DgeNews.Api/news.db`. The API creates it if it is missing.
+
+## Troubleshooting
+
+- **"Spaceflight News is unavailable"**: that site took longer than the timeout. Search again, or raise `News:TimeoutSeconds`.
+- **Port already in use**: stop whatever is using port 5080 or 5173, then start again.
+
+## More documentation
+
+- [Product requirements](docs/PRD.md)
+- [Architecture](docs/TAD.md), including the [limits of the paging approach](docs/TAD.md#6-paging-strategy-and-its-limits)
+- [Feature specs](docs/specs/README.md) and [decisions](docs/decisions/README.md)
+- [Screenshots](docs/screenshots/)
+
+---
+
 # DGE
 
 ## Commit and push rules
@@ -64,28 +182,3 @@ Favourites
 - Cache the news results in the API for a few minutes.
 - A filter to show one source only.
 - Unit tests for the merge logic.
-
----
-
-## Run it
-Needs .NET 10 SDK and Node 20.19+ (or 22.12+).
-
-```bash
-# Terminal 1: API on http://localhost:5080
-cd backend && dotnet run --project src/DgeNews.Api
-
-# Terminal 2: web app on http://localhost:5173
-cd frontend && npm install && npm run dev
-```
-Sign in with `alice` / `alice123` or `bob` / `bob123`.
-
-## Check it
-```bash
-cd backend  && dotnet test DgeNews.slnx
-cd frontend && npm test && npm run lint && npm run build
-```
-
-## Where things are
-- [Specs and traceability](docs/specs/README.md) · [Decisions](docs/decisions/README.md) · [Implementation log](docs/IMPLEMENTATION-LOG.md)
-- [Architecture](docs/TAD.md) (paging limits in §6) · [API](docs/API-SPEC.md)
-- [Screenshots](docs/screenshots/)
