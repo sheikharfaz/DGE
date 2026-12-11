@@ -27,32 +27,20 @@ A React + TypeScript single-page app (SPA) talks **only** to an ASP.NET Core 10 
 | Cache (extra) | `IMemoryCache` | Enough for a single instance. |
 | Tests | xUnit + `Microsoft.AspNetCore.Mvc.Testing` | Unit tests for the merger, integration tests for auth and ownership. |
 | Frontend | Vite + React + TypeScript + react-router | Required by the brief. Vite gives a fast dev loop and a built-in proxy. |
-| Frontend state | React Context (auth, favourites) + local state | The app is small, so Redux or React Query would be more than it needs. |
+| Frontend state | Redux Toolkit + RTK Query | See [ADR-0013](decisions/0013-redux-toolkit-with-rtk-query.md). |
+| UI | shadcn/ui + Tailwind v4 + design tokens | See ADR-0014, ADR-0015. |
 
-## 3. Backend components
+## 3. Backend components (3 layers, [ADR-0012](decisions/README.md))
 ```
-backend/src/DgeNews.Api
-├── Program.cs                 composition root: options, auth, http clients, endpoints
-├── Auth/
-│   ├── JwtOptions             Issuer, Audience, SigningKey, ExpiryMinutes (15)
-│   ├── DemoUserOptions        list of { Username, Password } from config
-│   ├── JwtTokenService        Create(username) → (token, expiresAt)
-│   └── AuthEndpoints          POST /api/auth/login (anonymous)
-├── News/
-│   ├── NewsItem               our public model (record)
-│   ├── INewsSource            Name + FetchAsync(search, count, ct) → SourceFetchResult
-│   ├── SpaceflightNewsSource  typed HttpClient + DTO + mapping
-│   ├── HackerNewsSource       typed HttpClient + DTO + mapping (URL fallback, HTML strip)
-│   ├── NewsMerger             PURE: normalise → dedupe → sort → page   (unit-tested)
-│   ├── NewsAggregator         parallel fetch, per-source timeout, failure capture, cache
-│   └── NewsEndpoints          GET /api/news (authorised)
-└── Favorites/
-    ├── DbInitializer          CREATE TABLE IF NOT EXISTS at startup
-    ├── FavoriteRepository     Dapper; every query filtered by Username
-    └── FavoritesEndpoints     GET/POST/DELETE /api/favorites (authorised)
+backend/src
+├── DgeNews.Api          presentation: endpoints, JWT bearer, ProblemDetails      → Business, Contracts
+├── DgeNews.Business     AuthService, JwtTokenService, NewsService, NewsMerger,
+│                        FavoriteService                                          → DataAccess, Contracts
+├── DgeNews.DataAccess   FavoriteRepository (Dapper), ConfigUserRepository,
+│                        news sources (HTTP), SQLite schema                       → Contracts
+└── DgeNews.Contracts    DTOs, no dependencies
 ```
-
-**Dependency rule:** endpoints → services → sources/repository. `NewsMerger` has no dependencies, so it is pure and can be tested on its own.
+**Dependency rule:** each layer calls only the layer directly below. `NewsMerger` is pure. The rule is enforced by `DgeNews.Architecture.Tests`.
 
 ## 4. Key request flows
 
@@ -75,20 +63,8 @@ backend/src/DgeNews.Api
 2. The endpoint reads the **username from the JWT `sub` claim**, never from the body.
 3. `INSERT OR IGNORE` on `UNIQUE(Username, ArticleId)` → 201 Created (new) or 200 OK (already saved).
 
-## 5. Architecture decisions (ADRs)
-| # | Decision | Alternatives | Rationale |
-|---|---|---|---|
-| ADR-1 | Minimal APIs with `MapGroup` per feature | Controllers | Less code and the same features for an API this small. |
-| ADR-2 | `ClockSkew = TimeSpan.Zero` | Default 5 min | The default would let a "15-minute" token live for 20 minutes. |
-| ADR-3 | Authorization **fallback policy** = authenticated user | `[Authorize]` per endpoint | Endpoints are secure by default. Only `/api/auth/login` is `AllowAnonymous`. |
-| ADR-4 | `INewsSource` abstraction, one class per source | One big service | Adding a third source means one new class. It also makes faking a failure easy in tests. |
-| ADR-5 | Per-source timeout and catch, returned as data (`failedSources`) | Polly, or letting exceptions bubble | Meets "one source fails or is slow" with no extra dependency. Polly could be added later. |
-| ADR-6 | Dedupe on normalised URL, then normalised title | Fuzzy matching | Predictable and explainable. Fuzzy matching risks false merges. |
-| ADR-7 | Over-fetch paging (§6) | Keyset cursor | Simplest correct ordering for a merged list. The limits are documented. |
-| ADR-8 | Favourites store an **article snapshot** | Store the ID only | The sources cannot reliably look an article up by ID, and the list must render offline from the sources. |
-| ADR-9 | SQLite + Dapper, schema created on startup | EF Core + migrations | Plain SQL is easy to read in review, and one table needs no migrations. |
-| ADR-10 | Vite dev proxy for `/api` | CORS | The browser sees one origin. The SPA can only reach our API. |
-| ADR-11 | Token in `sessionStorage` | Memory only, or an httpOnly cookie | It survives a page refresh and is cleared when the tab closes. The XSS trade-off is noted in §8. |
+## 5. Architecture decisions
+One file per decision in [decisions/](decisions/README.md).
 
 ## 6. Paging strategy and its limits
 **Approach:** to serve page *p* with size *n*, fetch the **top p·n** items from each source (offset 0), then merge, dedupe and sort, and return items `(p−1)·n` to `p·n`. `hasMore` = merged count > p·n **or** any healthy source reports more results.

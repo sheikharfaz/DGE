@@ -43,7 +43,7 @@ Note: the path must keep the trailing slash (`/articles/`), because without it t
 | `page + 1 < nbPages` | source `hasMore` |
 
 ## 3. Dedupe rules (`NewsMerger`)
-1. **URL key.** Parse as a URI, lower-case the host, strip a leading `www.`, ignore the scheme, drop the query and fragment, and trim the trailing `/`. Result: `host/path`.
+1. **URL key.** Parse as a URI, lower-case the host, strip a leading `www.`, ignore the scheme and fragment, trim the trailing `/`, and remove tracking parameters (`utm_*`, `fbclid`, `gclid`, `ref`). Other query parameters are kept and sorted ([ADR-0017](decisions/README.md)). Result: `host/path?query`.
 2. **Title key.** Lower case, keep only letters and digits, collapse to one string.
 3. Two items are duplicates if **either** key matches. Normalised titles shorter than 16 characters are not used for matching, to avoid false merges on generic titles.
 4. **Winner:** the item with more populated optional fields (`imageUrl`, `summary`). On a tie, the first source in configured order (Spaceflight) wins. The winner keeps the **earliest** `publishedAt` of the group.
