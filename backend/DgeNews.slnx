@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DgeNews.Api/DgeNews.Api.csproj" />
+    <Project Path="src/DgeNews.Business/DgeNews.Business.csproj" />
+    <Project Path="src/DgeNews.Contracts/DgeNews.Contracts.csproj" />
+    <Project Path="src/DgeNews.DataAccess/DgeNews.DataAccess.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DgeNews.Api.Tests/DgeNews.Api.Tests.csproj" />
+    <Project Path="tests/DgeNews.Architecture.Tests/DgeNews.Architecture.Tests.csproj" />
+    <Project Path="tests/DgeNews.Business.Tests/DgeNews.Business.Tests.csproj" />
+  </Folder>
+</Solution>

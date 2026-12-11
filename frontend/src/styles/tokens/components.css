@@ -1,0 +1,6 @@
+/* Tier 3: component tokens. Only where a component needs its own knob. */
+:root {
+  --header-height: 4rem;
+  --page-max-width: 75rem;
+  --card-radius: var(--dge-radius-lg);
+}
