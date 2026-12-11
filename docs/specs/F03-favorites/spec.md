@@ -1,5 +1,5 @@
 # F03: Favourites
-Status: Approved (2026-12-11) · Stories: US-10
+Status: Done (approved 2026-12-11) · Stories: US-10
 
 ## Goal
 Each user saves their own articles. Nobody can see or change anyone else's. Schema: [Data spec §4](../../DATA-SPEC.md).

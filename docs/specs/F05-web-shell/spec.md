@@ -1,5 +1,5 @@
 # F05: Web shell
-Status: Approved (2026-12-11) · Stories: US-3, US-5
+Status: Done (approved 2026-12-11) · Stories: US-3, US-5
 
 ## Goal
 The responsive frame the pages live in.

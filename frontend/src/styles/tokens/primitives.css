@@ -1,0 +1,78 @@
+/*
+ * Tier 1: primitive tokens. The ONLY file allowed to contain raw colour values.
+ * Brand anchors are converted from the CMYK swatches in the DGE 2025 brand booklet (ADR-0015).
+ * Replace the anchor values here if DGE supplies official screen colours.
+ */
+:root {
+  /* DGE Reliable Blue, CMYK 100/69/0/56 → #002370 at 800 */
+  --dge-reliable-50: #F2F4F8;
+  --dge-reliable-100: #D4DAE7;
+  --dge-reliable-200: #B6C0D6;
+  --dge-reliable-300: #97A6C5;
+  --dge-reliable-400: #798CB4;
+  --dge-reliable-500: #5B71A3;
+  --dge-reliable-600: #3D5792;
+  --dge-reliable-700: #1E3D81;
+  --dge-reliable-800: #002370;
+  --dge-reliable-900: #00184C;
+  --dge-reliable-950: #000C27;
+
+  /* DGE Tech Blue, CMYK 88/52/3/12 → #1B6CDA at 600 */
+  --dge-tech-50: #F4F8FD;
+  --dge-tech-100: #D0E0F7;
+  --dge-tech-200: #ABC9F1;
+  --dge-tech-300: #87B2EC;
+  --dge-tech-400: #639BE6;
+  --dge-tech-500: #3F83E0;
+  --dge-tech-600: #1B6CDA;
+  --dge-tech-700: #175AB7;
+  --dge-tech-800: #124993;
+  --dge-tech-900: #0E3770;
+  --dge-tech-950: #09264C;
+
+  /* DGE Light Blue, CMYK 51/21/2/8 → #73B9E6 at 400 */
+  --dge-light-50: #F8FCFE;
+  --dge-light-100: #D7EBF8;
+  --dge-light-200: #B6DAF2;
+  --dge-light-300: #94CAEC;
+  --dge-light-400: #73B9E6;
+  --dge-light-500: #67A5CD;
+  --dge-light-600: #5A91B4;
+  --dge-light-700: #4E7D9B;
+  --dge-light-800: #416982;
+  --dge-light-900: #355569;
+  --dge-light-950: #284150;
+
+  /* DGE Grey, CMYK 69/58/48/26 → #3A4F62 at 700 */
+  --dge-grey-50: #F5F6F7;
+  --dge-grey-100: #DADEE2;
+  --dge-grey-200: #C0C6CD;
+  --dge-grey-300: #A5AFB7;
+  --dge-grey-400: #8A97A2;
+  --dge-grey-500: #6F7F8D;
+  --dge-grey-600: #556777;
+  --dge-grey-700: #3A4F62;
+  --dge-grey-800: #2D3E4D;
+  --dge-grey-900: #212D38;
+  --dge-grey-950: #141C22;
+
+  /* DGE Black, a rich black */
+  --dge-ink: #05090F;
+  --dge-white: #FFFFFF;
+
+  /* Status colours */
+  --dge-red-50: #FDF0F2;
+  --dge-red-700: #B4122F;
+  --dge-amber-50: #FFF7E6;
+  --dge-amber-500: #C98A04;
+
+  /* Shape: restrained corners, borders instead of shadows */
+  --dge-radius-sm: 0.125rem;
+  --dge-radius-md: 0.25rem;
+  --dge-radius-lg: 0.375rem;
+
+  /* Type: Barlow stands in for DIN Next (ADR-0016) */
+  --dge-font-sans: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+
+  --dge-duration-fast: 120ms;
+}

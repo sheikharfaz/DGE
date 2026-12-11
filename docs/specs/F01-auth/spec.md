@@ -1,5 +1,5 @@
 # F01: Authentication and session
-Status: Approved (2026-12-11) · Stories: US-1, US-2, US-3, US-4
+Status: Done (approved 2026-12-11) · Stories: US-1, US-2, US-3, US-4
 
 ## Goal
 Only signed-in demo users can use the app, for 15 minutes per sign-in. Contract: [API spec](../../API-SPEC.md).
