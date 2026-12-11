@@ -23,3 +23,7 @@ Append-only. Newest at the bottom.
 - Found and fixed: 64px horizontal overflow at 768; near-black default borders; solid-blue image placeholders overpowering the list; disabled-looking sign-in button.
 - Real expiry confirmed with `Jwt__ExpiryMinutes=1`: idle browser returned to `/login` after 59s.
 - Known: the live Spaceflight API sometimes exceeds the 5s timeout. The app shows the partial result as designed.
+
+## 2026-12-11 · Commit demo database (owner request)
+- Files: `.gitignore`, `backend/src/DgeNews.Api/news.db`.
+- Contents: schema plus two demo favourites for `alice`. The API still creates the file if it is missing.

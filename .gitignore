@@ -6,6 +6,8 @@ TestResults/
 
 # SQLite
 *.db
+# The demo database is committed on purpose.
+!backend/src/DgeNews.Api/news.db
 *.db-shm
 *.db-wal
 
