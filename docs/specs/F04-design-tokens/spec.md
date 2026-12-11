@@ -1,5 +1,5 @@
 # F04: Design token system
-Status: Approved (2026-12-11) · Decisions: ADR-0014, ADR-0015, ADR-0016
+Status: Done (approved 2026-12-11) · Decisions: ADR-0014, ADR-0015, ADR-0016
 
 ## Goal
 All styling flows through three token tiers based on the DGE Abu Dhabi palette: primitives → semantic → component.

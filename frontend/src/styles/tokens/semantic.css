@@ -1,0 +1,46 @@
+/* Tier 2: semantic tokens. What a colour is for, not what it looks like. */
+:root {
+  --bg: var(--dge-grey-50);
+  --surface: var(--dge-white);
+  --fg: var(--dge-ink);
+  --fg-muted: var(--dge-grey-700);
+  --border: var(--dge-grey-200);
+  --border-strong: var(--dge-grey-500);
+
+  --primary: var(--dge-reliable-800);
+  --primary-hover: var(--dge-reliable-900);
+  --primary-fg: var(--dge-white);
+  --primary-fg-muted: var(--dge-light-200);
+
+  --interactive: var(--dge-tech-600);
+  --interactive-hover: var(--dge-tech-700);
+  --focus: var(--dge-tech-600);
+  --tint: var(--dge-light-100);
+  --highlight: var(--dge-light-400);
+
+  --danger: var(--dge-red-700);
+  --danger-tint: var(--dge-red-50);
+  --warning: var(--dge-amber-500);
+  --warning-tint: var(--dge-amber-50);
+
+  --source-spaceflight: var(--dge-tech-600);
+  --source-hackernews: var(--dge-light-400);
+
+  /* shadcn/ui expects these names; mapping them means its components need no colour edits. */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--surface);
+  --popover-foreground: var(--fg);
+  --primary-foreground: var(--primary-fg);
+  --secondary: var(--tint);
+  --secondary-foreground: var(--primary);
+  --muted: var(--dge-grey-100);
+  --muted-foreground: var(--fg-muted);
+  --accent: var(--tint);
+  --accent-foreground: var(--primary);
+  --destructive: var(--danger);
+  --input: var(--border-strong);
+  --ring: var(--focus);
+}

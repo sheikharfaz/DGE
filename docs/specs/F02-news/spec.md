@@ -1,5 +1,5 @@
 # F02: Merged news
-Status: Approved (2026-12-11) · Stories: US-5, US-6, US-7, US-8, US-9, US-11, US-12, US-13
+Status: Done (approved 2026-12-11) · Stories: US-5, US-6, US-7, US-8, US-9, US-11, US-12, US-13
 
 ## Goal
 One de-duplicated, newest-first list from Spaceflight News and Hacker News that survives a source failing. Mapping and dedupe rules: [Data spec](../../DATA-SPEC.md).

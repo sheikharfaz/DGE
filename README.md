@@ -64,3 +64,31 @@ Favourites
 - Cache the news results in the API for a few minutes.
 - A filter to show one source only.
 - Unit tests for the merge logic.
+
+---
+
+## Run it
+Needs .NET 10 SDK and Node 20.19+ (or 22.12+).
+
+```bash
+# Terminal 1: API on http://localhost:5080
+cd backend && dotnet run --project src/DgeNews.Api
+
+# Terminal 2: web app on http://localhost:5173
+cd frontend && npm install && npm run dev
+```
+Sign in with `alice` / `alice123` or `bob` / `bob123`.
+
+## Check it
+```bash
+cd backend  && dotnet test DgeNews.slnx
+cd frontend && npm test && npm run lint && npm run build
+# With both servers running (first time: npx playwright install chromium)
+cd frontend && npm run screenshots
+```
+The screenshot walkthrough uses the live news APIs, so a slow source can make a run fail; run it again.
+
+## Where things are
+- [Specs and traceability](docs/specs/README.md) · [Decisions](docs/decisions/README.md) · [Implementation log](docs/IMPLEMENTATION-LOG.md)
+- [Architecture](docs/TAD.md) (paging limits in §6) · [API](docs/API-SPEC.md)
+- [Screenshots](docs/screenshots/)
